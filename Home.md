@@ -47,7 +47,7 @@ Each number has its own evaluation set and conditions. Numbers from different se
 
 | Name | Role |
 |---|---|
-| 이선주 | AI evaluation engineering, service engineering |
+| 이선주 | AI evaluation engineering, product engineering |
 | 전민기 | AI engineering |
 | 임도유 | Data engineering |
 | 김병석 | Backend and infrastructure |
