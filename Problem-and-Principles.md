@@ -22,7 +22,7 @@ In a public statistics service, **a plausible wrong answer is more dangerous tha
 
 These failures pull against each other: **too cautious and you refuse wrongly; too eager and you hallucinate.** Finding that balance point with numbers was the core of the project.
 
-![Design intent](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-04.png)
+![Design intent](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-04.png)
 
 ## Three design principles
 
@@ -32,7 +32,7 @@ These failures pull against each other: **too cautious and you refuse wrongly; t
 | Numbers must never be invented | The LLM only **plans** what to compute; **code** computes from the source table | Phase 1 calculation module (pandas), `numbers_origin` recorded |
 | When it doesn't know, it must say so | Without evidence, ask back or give the reason — but don't refuse what can be answered | Clarification and refusal reason codes, false-refusal metric |
 
-![The service answers in four steps](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-28.png)
+![The service answers in four steps](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-28.png)
 
 ## Design process: failures first
 
@@ -63,4 +63,4 @@ By survey: Population and Housing Census 1,876 · Vital Statistics 113 · Sakhal
 
 **Many tables in the same survey have nearly identical names.** Ask for "births in Seoul" and all 27 tables in the Vital Statistics "births" group look plausible; they differ only in region level (province or city-county), categories (sex, birth order, month), and period. So retrieval comes down to **picking the one right table among near-duplicates** and **refusing when none fits**.
 
-![Near-identical tables within one survey](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-29.png)
+![Near-identical tables within one survey](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-29.png)

@@ -22,7 +22,7 @@ They are linked by `run_id` · `case_id` · `trace_id`. **A trace does not grade
 
 > Define success → evaluate per layer → observe execution → compare to baseline → control regressions
 
-![Separating evaluation and observability](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-12.png)
+![Separating evaluation and observability](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-12.png)
 
 ## Five-layer evaluation
 
@@ -43,7 +43,7 @@ The pipeline is split into five layers, each graded against its own expected beh
 | RAG golden set | 142 questions |
 | Human-written e2e | 120 turns |
 
-![Layered evaluation](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-13.png)
+![Layered evaluation](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-13.png)
 
 ## Adoption rules (fixed before seeing results)
 
@@ -61,7 +61,7 @@ For any tool or model, **adoption itself is not an achievement**. It's adopted o
 - The baseline is **main at experiment time**, run in the same session. An approved candidate becomes the next baseline.
 - `python -m evals.compare` (paired bootstrap 95% + pre-registered adoption rules) makes the call.
 
-![Version baselines](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-15.png)
+![Version baselines](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-15.png)
 
 ## Grading methods
 
@@ -78,7 +78,7 @@ flowchart LR
     G[Golden set] --> R[Eval runner] --> GR[Per-layer graders] --> RP[Report / CI gate]
 ```
 
-![Layer-level grading](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-14.png)
+![Layer-level grading](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-14.png)
 
 ## Observability: how one turn becomes a trace
 

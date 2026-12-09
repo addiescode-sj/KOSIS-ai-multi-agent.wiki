@@ -12,7 +12,7 @@
 | Evaluation scale | 173 real-model turns · 120 e2e turns; multi-turn not measured | Validate with real usage logs |
 | Operations | CI/CD and monitoring done | Load testing |
 
-![Limitations and next steps](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-23.png)
+![Limitations and next steps](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-23.png)
 
 ## Failure types left after the final test
 

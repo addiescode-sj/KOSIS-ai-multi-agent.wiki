@@ -25,7 +25,7 @@ flowchart LR
 
 Every deliverable is **"what changed, from X to Y"**. There's no passing score for the course, so each decision is recorded as before/after numbers on the same evaluation set.
 
-![How the team worked](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-39.png)
+![How the team worked](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-39.png)
 
 ## Planning artifacts
 
@@ -36,7 +36,7 @@ Every deliverable is **"what changed, from X to Y"**. There's no passing score f
 | Artifacts | pm-skills for product discovery, business model canvas, North Star metric, PRD, user stories; manyfast for the feature spec, 30 pages of wireframes, and policies; IDs linked to code planning docs |
 | Risk definition | Defined per-answer risks as three error types (retrieval error, numeric hallucination, false refusal) and derived guardrails and acceptance criteria from them |
 
-![Planning artifacts](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-40.png)
+![Planning artifacts](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-40.png)
 
 ## Design system
 
@@ -49,4 +49,4 @@ flowchart LR
 - Screens use semantic tokens only, and a script checks contrast and banned color classes.
 - Typeface D2Coding; primary color brand-600 `#2257e8`.
 
-![Design system](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-41.png)
+![Design system](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-41.png)

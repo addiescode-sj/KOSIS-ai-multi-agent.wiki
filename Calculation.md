@@ -32,7 +32,7 @@ flowchart LR
     TP --> OUT
 ```
 
-![Calculation module architecture](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-08.png)
+![Calculation module architecture](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-08.png)
 
 | Decision | Why |
 |---|---|
@@ -79,7 +79,7 @@ The held-out set rose by the same amount as dev — evidence that the loop wasn'
 - 29 rounds in total. Rounds 1–20: 16 kept, 4 rolled back. **After round 21, no change was kept.**
 - Most remaining failures turned out to be **natural-language interpretation problems** that rules handle poorly, so we stopped. That finding led to the agent's [rewrite for calculation](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Agent-Architecture#query-rewriting-separately-for-search-and-calculation).
 
-![Calculation module improvement loop](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-32.png)
+![Calculation module improvement loop](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-32.png)
 
 ## Connecting to the agent: if the table doesn't fit, try the next one
 
@@ -89,6 +89,6 @@ When the agent calls the calculation module (`summarize_stat` tool), it passes t
 - A **"calculation not possible"** refusal won't change with another table, so the user is told right away.
 - A "table doesn't fit" refusal (missing period or item) can retry the next candidate table once. However, replay measurements showed **cases that answered from the wrong table**, so this retry sits behind a switch (`ALT_TABLE_BUDGET`) and is off by default — following the product principle that a wrong answer is worse than a refusal.
 
-![If the table doesn't fit, try the next one](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-38.png)
+![If the table doesn't fit, try the next one](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-38.png)
 
 More on Phase 1: [KOSIS-ai-nlp-summary](https://github.com/addiescode-sj/KOSIS-ai-nlp-summary)

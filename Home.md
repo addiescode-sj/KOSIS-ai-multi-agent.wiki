@@ -1,6 +1,6 @@
 # KOSIS National Statistics AI Agent
 
-**English** · [한국어](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Home-KO) · [Repository](https://github.com/addiescode-sj/KOSIS-ai-multi-agent) · [Presentation PDF](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/project-presentation.pdf)
+**English** · [한국어](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Home-KO) · [Repository](https://github.com/addiescode-sj/KOSIS-ai-multi-agent) · [Presentation PDF](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/project-presentation-en.pdf)
 
 > **Ask in plain words, get an answer grounded in official statistics.**
 > From a single natural-language question, the service finds the right table among 2,364 KOSIS population tables, has **code** compute the numbers from the source values, and answers with a sentence, a chart, and the source. When there is no evidence, it asks back or explains why instead of making something up.
@@ -13,7 +13,7 @@ This is Team 8's final project for the LIKELION AI NLP Bootcamp (6th cohort). It
 | Phase 2 | [KOSIS-ai-RAG](https://github.com/addiescode-sj/KOSIS-ai-RAG/wiki) | The **retrieval module** (RAG): finds the table that answers a question |
 | **Integrated (this repo)** | [KOSIS-ai-multi-agent](https://github.com/addiescode-sj/KOSIS-ai-multi-agent) | A **LangGraph agent** that calls both modules as tools, plus the service and operations |
 
-![Cover](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-01.png)
+![Cover](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-01.png)
 
 ## Results at a glance
 
@@ -52,4 +52,4 @@ Each number has its own evaluation set and conditions. Numbers from different se
 | 임도유 | Data engineering |
 | 김병석 | Backend and infrastructure |
 
-Documentation snapshot: 2026-12-09. This wiki is based on the project presentation ([PDF](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/project-presentation.pdf), in Korean) and the records in the repository's `docs/` and `plans/`.
+Documentation snapshot: 2026-12-09. This wiki is based on the project presentation ([PDF](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/project-presentation-en.pdf), in Korean) and the records in the repository's `docs/` and `plans/`.

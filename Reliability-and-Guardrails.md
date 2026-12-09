@@ -14,7 +14,7 @@ For users to trust an answer, the service has to show honestly **whether the sta
 | Asking back | Only for questions so vague that it's unclear what is being counted |
 | Calculation check | An LLM checker reviews whether the calculation fits the question and triggers a re-plan if not |
 
-![Mechanisms for trust](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-10.png)
+![Mechanisms for trust](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-10.png)
 
 ## Balancing wrong answers and false refusals
 
@@ -37,7 +37,7 @@ The calculation module is mostly rule-based, so loosening its pass conditions in
 | "No answer" decision F1 | **.474 → .882** |
 | Unsupported numbers | **0 / 173 turns** |
 
-![Guardrail tuning](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-16.png)
+![Guardrail tuning](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-16.png)
 
 ## How numeric hallucination is counted
 

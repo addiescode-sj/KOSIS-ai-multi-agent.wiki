@@ -6,7 +6,7 @@
 
 **One LangGraph graph.** At each step the LLM picks the next action, and a conditional edge routes on that value. The retrieval and calculation modules are not rewritten; they are **wrapped as tools**. Every retry is capped at one, repeating the same search is forbidden, and other **loop-termination conditions live in code**, so the agent can't loop forever.
 
-![Agent architecture](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-09.png)
+![Agent architecture](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-09.png)
 
 ## The graph
 
@@ -62,7 +62,7 @@ flowchart LR
 
 ## Multi-turn and multi-query: routing before search
 
-![Multi-turn and multi-query](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-17.png)
+![Multi-turn and multi-query](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-17.png)
 
 ### Multi-turn (understand)
 
@@ -123,7 +123,7 @@ The question is received once, then rewritten **into the sentence each consumer 
 
 The calculation rewrite came out of the [improvement loop's](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Calculation#when-we-stopped) conclusion that the remaining failures were natural-language interpretation problems. Rather than adding more rules, we chose to turn the question into a sentence the rules can read.
 
-![Query rewriting](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-18.png)
+![Query rewriting](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-18.png)
 
 ## Model placement
 

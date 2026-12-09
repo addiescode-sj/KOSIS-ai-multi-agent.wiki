@@ -2,7 +2,7 @@
 
 [Home](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Home) · [한국어](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Service-and-Operations-KO) · [← Evaluation and observability](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Evaluation-and-Observability) · [How the team worked →](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Team-Process)
 
-![Service screen](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-02.png)
+![Service screen](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-02.png)
 
 ## Graph-based AI pipeline, API, and client
 
@@ -21,7 +21,7 @@ flowchart TB
 | Conversation state in LangGraph state + checkpointer (PostgreSQL) | Follow-ups like "what about last year?" continue the conversation |
 | Embedding, reranker, and LLMs **behind HTTP APIs on a GPU server** | Keep the backend light and swap models independently |
 
-![API and client](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-11.png)
+![API and client](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-11.png)
 
 ## Production logs driven by user behavior
 
@@ -53,7 +53,7 @@ Log quality is a metric too: events rejected by validation are counted by reason
 
 206 production turn pairs / 121 conversations, excluding abandonment.
 
-![Production log design](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-19.png)
+![Production log design](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-19.png)
 
 ## Log ingestion pipeline
 
@@ -75,7 +75,7 @@ flowchart LR
 - p50 · p95 latency, LLM call count, per-model tokens and cost, and retry rate are recorded automatically for every request.
 - Raw text is stored masked in only 6 columns, and **only the raw text is deleted after 90 days**. Evaluation requests never store raw text.
 
-![Log ingestion pipeline](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-20.png)
+![Log ingestion pipeline](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-20.png)
 
 ## Database: PostgreSQL
 
@@ -92,7 +92,7 @@ flowchart LR
 - `outcome` accepts only fixed values (CHECK), refusals require a reason code, and evaluation requests can't store raw text. These are DB constraints rather than app code, so they hold no matter which path writes the row.
 - Conversation IDs are **deliberately not foreign keys**: when a member deletes a conversation, operational logs must still survive until their retention period ends.
 
-![Database design](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-21.png)
+![Database design](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-21.png)
 
 ## Infrastructure
 
@@ -123,14 +123,14 @@ flowchart LR
 | Several inference services share one GPU with **fixed memory (KV cache) allocation** | Services can't starve each other, and cost stays at one GPU |
 | Deploy script: **DB backup → migration → swap, roll back on failure** | Even deployments with schema changes can be reverted |
 
-![Infrastructure](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-22.png)
+![Infrastructure](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-22.png)
 
 ## Admin screens
 
 Operations home · metrics dashboard · question review · log analysis · thumbs-down inbox. For each question you see the outcome, failing step, chosen table, and feedback on one screen; thumbs-down answers are tracked with a status and a Linear issue number.
 
-![Operations home and metrics dashboard](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-42.png)
+![Operations home and metrics dashboard](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-42.png)
 
-![Question review and log analysis](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-43.png)
+![Question review and log analysis](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-43.png)
 
-![Thumbs-down inbox](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-44.png)
+![Thumbs-down inbox](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-44.png)

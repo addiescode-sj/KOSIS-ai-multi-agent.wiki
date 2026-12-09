@@ -37,7 +37,7 @@ flowchart LR
 
 **Result: Hit@5 50.6% → 94.4%, Hit@1 86.5%** (595-question retrieval golden set).
 
-![Retrieval architecture](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-06.png)
+![Retrieval architecture](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-06.png)
 
 ## Building and normalizing search metadata
 
@@ -50,7 +50,7 @@ Instead of indexing 600 million source rows, we turned **each table into one sea
 | 03 Rule-based normalization | Kept the original, mapped to standard dictionaries | Category labels from actual values 86,417 → 421,673 |
 | 04 Chunk huge tables | Split a 47.22M-row table into 5,158 regions | Top-1 hit for regional queries on huge tables 0% → 100% |
 
-![Search metadata](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-27.png)
+![Search metadata](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-27.png)
 
 ## Contrastive learning: pull the right table close, push look-alikes away
 
@@ -81,19 +81,19 @@ Decisions and reasons:
 | Embedding (bge-m3 → A1-e3) | **.349 → .818** |
 | Reranker (bge-reranker-v2-m3 → RR-A1-e3) | **.496 → .761** |
 
-![Contrastive learning results](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-07.png)
+![Contrastive learning results](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-07.png)
 
 Vector space before and after training. ★ question, green = correct table, orange = similar tables from the same survey. After training, the correct table is the closest.
 
-![Vector space before and after](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-34.png)
+![Vector space before and after](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-34.png)
 
 Plotting all 2,364 tables colored by survey, clusters per survey become sharper after training.
 
-![Whole-catalog vector space](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-35.png)
+![Whole-catalog vector space](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-35.png)
 
 Same question, different results (embedding-only ranking). Even for a question that shares no words with the table name, like "how much will the working-age population shrink?", the correct table (population projections) rises to rank 1 after training.
 
-![Same question, different results](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-36.png)
+![Same question, different results](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-36.png)
 
 ## Connecting to the agent: candidate retrieval and selection are separate tools
 
@@ -108,6 +108,6 @@ Retrieval is not one monolithic call but two tools, so the **fast candidate sear
 - New questions are searched with the **user's original wording**. When the LLM paraphrased, it sometimes dragged retrieval to a different table.
 - The same question costs one search call: the candidates node reuses the prefetched result.
 
-![Splitting candidate retrieval and selection](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-30.png)
+![Splitting candidate retrieval and selection](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides-en/slide-30.png)
 
 More on Phase 2: [KOSIS-ai-RAG wiki](https://github.com/addiescode-sj/KOSIS-ai-RAG/wiki)
