@@ -47,9 +47,9 @@ Each number has its own evaluation set and conditions. Numbers from different se
 
 | Name | Role |
 |---|---|
-| 이선주 | AI evaluation engineering, product engineering |
-| 전민기 | AI engineering |
-| 임도유 | Data engineering |
-| 김병석 | Backend and infrastructure |
+| Sunjoo Lee @addiescode-sj| AI evaluation engineering, product engineering |
+| Minki Jeon @SoleMin | AI engineering |
+| Doyu Lim @DoyuIm| Data engineering |
+| Byungsuk Kim | Backend and infrastructure |
 
 Documentation snapshot: 2026-12-09. This wiki is based on the project presentation ([PDF](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/project-presentation-en.pdf), in Korean) and the records in the repository's `docs/` and `plans/`.
