@@ -5,7 +5,7 @@
 > **Ask in plain words, get an answer grounded in official statistics.**
 > From a single natural-language question, the service finds the right table among 2,364 KOSIS population tables, has **code** compute the numbers from the source values, and answers with a sentence, a chart, and the source. When there is no evidence, it asks back or explains why instead of making something up.
 
-This is Team 8's final project for the LIKELION AI NLP Bootcamp (6th cohort). It was built in three phases.
+It was built in three phases based on independant features.
 
 | Phase | Repository | What it built |
 |---|---|---|
