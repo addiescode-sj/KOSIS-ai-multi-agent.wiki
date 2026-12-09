@@ -1,21 +1,55 @@
-# KOSIS AI 종합 프로젝트 위키
+# KOSIS National Statistics AI Agent
 
-일정·이슈의 기준은 Linear [종합 프로젝트](https://linear.app/kosis-ai-08/project/종합-프로젝트-045c4bbf9eb0/overview)입니다. 이 위키에는 PM 문서를 모아 둡니다.
+**English** · [한국어](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Home-KO) · [Repository](https://github.com/addiescode-sj/KOSIS-ai-multi-agent) · [Presentation PDF](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/project-presentation.pdf)
 
-## PM 문서 (2026-11-09 기준)
+> **Ask in plain words, get an answer grounded in official statistics.**
+> From a single natural-language question, the service finds the right table among 2,364 KOSIS population tables, has **code** compute the numbers from the source values, and answers with a sentence, a chart, and the source. When there is no evidence, it asks back or explains why instead of making something up.
 
-| 문서 | 내용 |
+This is Team 8's final project for the LIKELION AI NLP Bootcamp (6th cohort). It was built in three phases.
+
+| Phase | Repository | What it built |
+|---|---|---|
+| Phase 1 | [KOSIS-ai-nlp-summary](https://github.com/addiescode-sj/KOSIS-ai-nlp-summary) | The **calculation module**: computes and summarizes numbers from a given table |
+| Phase 2 | [KOSIS-ai-RAG](https://github.com/addiescode-sj/KOSIS-ai-RAG/wiki) | The **retrieval module** (RAG): finds the table that answers a question |
+| **Integrated (this repo)** | [KOSIS-ai-multi-agent](https://github.com/addiescode-sj/KOSIS-ai-multi-agent) | A **LangGraph agent** that calls both modules as tools, plus the service and operations |
+
+![Cover](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/slides/slide-01.png)
+
+## Results at a glance
+
+| What | Before → after | Measured on |
+|---|---|---|
+| Retrieval Hit@5 | **50.6% → 94.4%** (Hit@1 86.5%) | 595-question retrieval golden set |
+| Embedding · reranker Hit@1 | .349 → .818 · .496 → .761 | Contrastive learning with hard negatives |
+| False refusals | **40 → 1** ("no answer" F1 .474 → .882) | 60 answerable questions |
+| Unsupported numbers | **0 / 173 turns** | Real-model evaluation |
+| Multi-turn conversation success | **.340 → .915** | Multi-turn scenarios |
+| Calculation module score (held-out set) | 12 → 56 / 100 | 20 rounds of the improvement loop |
+| Bad-session detection recall | 0.69 → 0.96 (precision 1.00) | 206 production turn pairs |
+
+Each number has its own evaluation set and conditions. Numbers from different sets are never merged into one score. Conditions are on each page.
+
+## Contents
+
+| # | Page | What it covers |
+|---|---|---|
+| 1 | [Problem and principles](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Problem-and-Principles) | What counts as failure, three failure types, design principles, the data |
+| 2 | [Retrieval module](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Retrieval) | Finding the bottleneck, hybrid search, metadata, contrastive learning |
+| 3 | [Calculation module](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Calculation) | Rules → LLM planning, code computes, three-agent improvement loop |
+| 4 | [Agent architecture](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Agent-Architecture) | Step-wise LangGraph decisions, tools, multi-turn and multi-query, query rewriting |
+| 5 | [Reliability and guardrails](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Reliability-and-Guardrails) | Number checks, guaranteed sources, balancing wrong answers and false refusals |
+| 6 | [Evaluation and observability](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Evaluation-and-Observability) | Five-layer evaluation, adoption rules, OpenTelemetry traces |
+| 7 | [Service and operations](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Service-and-Operations) | API and client, production logs, database, infrastructure, admin screens |
+| 8 | [How the team worked](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Team-Process) | Risk-driven sprints, AI-native harness, design system |
+| 9 | [Limitations and next steps](https://github.com/addiescode-sj/KOSIS-ai-multi-agent/wiki/Roadmap) | What is still weak and what comes next |
+
+## Team
+
+| Name | Role |
 |---|---|
-| [[PM-현황분석]] | Linear 남은 이슈, 마일스톤 진행률, 일정 위험, 정리할 데이터 |
-| [[PM-WBS]] | 작업 분해, 산출물 대장, 주요 날짜, 주차별 일정표 |
-| [[PM-주차별-관리방안]] | 4주 구성, 주차별 통과 기준, 주간 운영 리듬, 관문 체크리스트 |
+| 이선주 | AI evaluation engineering, service engineering |
+| 전민기 | AI engineering |
+| 임도유 | Data engineering |
+| 김병석 | Backend and infrastructure |
 
-## 주요 날짜
-
-| 날짜 | 관문 |
-|---|---|
-| 11/10 | 기능 명세 확정 |
-| 11/22 | 기능 동결·배포 |
-| 11/23~29 | 전체 기능 QA, 아키텍처 채택 |
-| 12/06 | 최종 배포 |
-| 12/10 | 문서·최종 시연 |
+Documentation snapshot: 2026-12-09. This wiki is based on the project presentation ([PDF](https://raw.githubusercontent.com/wiki/addiescode-sj/KOSIS-ai-multi-agent/assets/project-presentation.pdf), in Korean) and the records in the repository's `docs/` and `plans/`.
